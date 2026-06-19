@@ -1,4 +1,5 @@
 import argparse
+import os
 import signal
 import subprocess
 import sys
@@ -18,7 +19,6 @@ def build_commands(backend_port: int, frontend_port: int) -> list[tuple[str, lis
                 "-m",
                 "uvicorn",
                 "backend.main:app",
-                "--reload",
                 "--host",
                 "127.0.0.1",
                 "--port",
@@ -37,6 +37,10 @@ def build_commands(backend_port: int, frontend_port: int) -> list[tuple[str, lis
                 "127.0.0.1",
                 "--server.port",
                 str(frontend_port),
+                "--server.headless",
+                "true",
+                "--browser.gatherUsageStats",
+                "false",
             ],
         ),
     ]
@@ -79,7 +83,14 @@ def main() -> int:
     try:
         for name, command in build_commands(args.backend_port, args.frontend_port):
             print(f"Starting {name}: {' '.join(command)}")
-            processes.append((name, subprocess.Popen(command, cwd=ROOT_DIR)))
+            env = None
+            if name == "frontend":
+                env = {
+                    **os.environ,
+                    "API_URL": f"http://127.0.0.1:{args.backend_port}/chat",
+                    "STREAMLIT_BROWSER_GATHER_USAGE_STATS": "false",
+                }
+            processes.append((name, subprocess.Popen(command, cwd=ROOT_DIR, env=env)))
 
         print(f"Backend:  http://127.0.0.1:{args.backend_port}")
         print(f"Frontend: http://127.0.0.1:{args.frontend_port}")

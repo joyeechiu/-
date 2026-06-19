@@ -68,7 +68,7 @@ pip install -r requirements.txt
 在 `.env` 中配置真实的 DeepSeek API Key：
 
 ```env
-DEEPSEEK_API_KEY=你的真实key
+DEEPSEEK_API_KEY=
 DEEPSEEK_BASE_URL=https://api.deepseek.com
 DEEPSEEK_MODEL=deepseek-chat
 ```

@@ -13,6 +13,17 @@ __pycache__/
 
 .streamlit/secrets.toml
 
+build/
+release/
+dist/
+*.spec
+
+deploy.out.log
+deploy.err.log
+release-backend.out.log
+release-backend.err.log
+test.txt
+
 .DS_Store
 Thumbs.db
 
